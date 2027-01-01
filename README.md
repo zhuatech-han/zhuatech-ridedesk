@@ -2,7 +2,7 @@
 
 # RideDesk · 知华游乐排队系统
 
-[知华科技（上海如静知华信息科技有限公司）](https://www.zhuatech.cn/) · v1.0.0 · Spring Boot、Vue 3、MySQL 8.4
+[知华科技（上海如静知华信息科技有限公司）](https://www.zhuatech.cn/) · v1.1.0 · Spring Boot、Vue 3、MySQL 8.4
 
 适用于按轮次接待游客的单园区。游客一组取一个号，检票员按整组人数叫号。每轮 12 人，前四组分别有 3、4、3、5 人时，首轮叫前三组，第四组留到下一轮。同行游客不用拆开排队。
 
@@ -33,6 +33,14 @@
 按岗位和检票口分配员工。
 
 ![按岗位和检票口分配员工。](docs/images/accounts.png)
+
+按姓名、账号或状态查找员工。查看详情、修改资料后，列表保留原筛选和页码。
+
+![员工详情](docs/images/staff-detail.png)
+
+![编辑员工](docs/images/staff-edit.png)
+
+<img src="docs/images/staff-phone.png" width="224" alt="手机员工列表"> <img src="docs/images/staff-view.png" width="224" alt="手机详情"> <img src="docs/images/staff-form.png" width="224" alt="手机编辑">
 
 管理员可单独授权叫号、启停、导出和审计。
 
@@ -82,6 +90,7 @@ npx playwright install chromium
 WEB_PORT=14632 node scripts/init-env.js .env.qa
 docker compose -p ridedeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
 CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa node test/console.js
 docker compose -p ridedeskqa --env-file .env.qa stop
 ```
 

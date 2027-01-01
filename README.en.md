@@ -2,7 +2,7 @@
 
 # RideDesk · Amusement park queues and group admission
 
-[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.0.0 · Spring Boot, Vue 3 and MySQL 8.4
+[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.1.0 · Spring Boot, Vue 3 and MySQL 8.4
 
 RideDesk manages four attractions in one park. Visitors take one ticket per party. With 12 seats and groups of 3, 4, 3 and 5, the first three groups board together. The party of five stays at the front of the next round. Smaller parties cannot jump the queue.
 
@@ -33,6 +33,14 @@ Compare groups, riders and waiting times, then export CSV.
 Assign staff to a role and entrance.
 
 ![Assign staff to a role and entrance.](docs/images/accounts.png)
+
+Search by name or account and filter by status. View or edit an employee without losing your place in the list.
+
+![Employee details](docs/images/staff-detail.png)
+
+![Edit employee](docs/images/staff-edit.png)
+
+<img src="docs/images/staff-phone.png" width="224" alt="Staff list"> <img src="docs/images/staff-view.png" width="224" alt="Details"> <img src="docs/images/staff-form.png" width="224" alt="Edit">
 
 Grant calling, pausing, export or audit access.
 
@@ -82,6 +90,7 @@ npx playwright install chromium
 WEB_PORT=14632 node scripts/init-env.js .env.qa
 docker compose -p ridedeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
 CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa node test/console.js
 docker compose -p ridedeskqa --env-file .env.qa stop
 ```
 
